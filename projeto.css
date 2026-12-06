@@ -8,84 +8,43 @@
    Carrega depois de styles.css e fluxo.css (caixas, linhas, resumo).
    ===================================================================== */
 
-/* ---------- Capa ---------- */
-/* Foto do projeto em 16:9 com o voltar e as ações por cima, e o nome
-   e a contagem sobre um degradê navy na base — o mesmo tratamento do
-   cartão de projeto da Início, em tamanho grande. */
+/* ---------- Cabeçalho e capa ---------- */
+/* Nome e data de criação ficam acima da foto, para não cobri-la. A
+   capa é em pé, na proporção de tela de celular do cartão de projeto
+   da Início (150 × 214), só com a imagem. */
 
-.pj-cover {
-    position: relative;
-    margin: 12px var(--gutter) 0;
-    aspect-ratio: 16 / 10;
-    border-radius: 22px;
-    overflow: hidden;
-    isolation: isolate;
-    background: var(--navy);
-}
-
-.pj-cover::before {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 62%;
-    z-index: 1;
-    background: linear-gradient(180deg, rgba(19, 42, 69, 0), rgba(19, 42, 69, .78));
-    pointer-events: none;
-}
-
-.pj-cover__btns {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    right: 12px;
-    z-index: 2;
+.pj-head {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px var(--gutter) 0;
 }
 
-.pj-cover__btns > div { display: flex; gap: 8px; }
+.pj-head__text { flex: 1; min-width: 0; }
 
-.pj-cover__info {
-    position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 14px;
-    z-index: 2;
-    color: #fff;
-}
-
-.pj-cover__title {
+.pj-head__title {
     margin: 0;
     font-family: var(--display);
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: -.02em;
     line-height: 1.15;
+    color: var(--navy);
 }
 
-.pj-cover__meta {
-    margin: 4px 0 0;
-    font-size: 13px;
-    color: rgba(255, 255, 255, .85);
-}
+.pj-head__sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 
-/* Barra de stories: um tracinho por item. Branco = comprado,
-   vermelho = falta e está em oferta, apagado = falta. */
-.pj-bar {
-    display: flex;
-    gap: 4px;
-    height: 4px;
-    margin-top: 10px;
-}
+.pj-head__acts { flex: none; display: flex; gap: 8px; }
 
-.pj-bar i {
-    flex: 1 1 0;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, .35);
-}
+.pj-head__acts .page-head__back { padding: 0; cursor: pointer; }
 
-.pj-bar i.on { background: #fff; }
-.pj-bar i.of { background: var(--red); }
+.pj-cover {
+    margin: 14px var(--gutter) 0;
+    aspect-ratio: 150 / 214;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--navy);
+}
 
 
 /* ---------- Números do projeto ---------- */
@@ -223,15 +182,5 @@
 
 .pj-box--comprados .line__price .price { color: var(--navy-700); font-size: 14px; }
 
-
-/* ---------- Ações do fim ---------- */
-
-.pj-actions {
-    display: grid;
-    gap: 10px;
-    margin: 16px var(--gutter) 0;
-}
-
-.pj-actions .btn { width: 100%; }
 
 .pj-sug { padding-bottom: 8px; }
