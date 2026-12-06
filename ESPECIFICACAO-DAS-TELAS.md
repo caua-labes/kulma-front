@@ -248,7 +248,7 @@ Ordem dos blocos:
 
 ## 5. Estados que o protótipo não cobre (a definir)
 
-Carregando (skeleton), vazio (carrinho, pedidos, projetos, busca sem resultado), erro de rede, produto sem estoque / loja fechada, oferta encerrada, sessão expirada, notificações, tela "Ver mais avaliações", tela "Ver todos" de projetos, detalhe de projeto, filtros (conteúdo do sheet "Filtros"), lista de lojas seguidas, mapa, denúncia.
+Carregando (skeleton), vazio (carrinho, pedidos, projetos, busca sem resultado), erro de rede, produto sem estoque / loja fechada, oferta encerrada, sessão expirada, notificações, tela "Ver mais avaliações", tela "Ver todos" de projetos, filtros (conteúdo do sheet "Filtros"), lista de lojas seguidas, mapa, denúncia.
 
 ## 6. Pendências e pontos de decisão
 

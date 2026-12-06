@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kulma — Projeto: Computador novo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fluxo.css">
+<link rel="stylesheet" href="projeto.css">
+</head>
+<body>
+<!-- Detalhe de projeto: inspeciona uma lista de compras do cliente
+     ("Computador novo"). Capa com nome e progresso, números do projeto,
+     o que falta comprar (ofertas primeiro, com prazo da campanha), o que
+     já foi comprado (com o pedido de origem) e sugestões para completar.
+     O filtro Todos / Faltam / Ofertas / Comprados é só CSS (radios). -->
+<main class="app app--fluxo">
+
+    <div class="topbar">
+        <form class="search search--bar" role="search" action="busca.html">
+            <svg class="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input class="search__input" type="search" name="q" placeholder="Buscar na sua cidade" aria-label="Buscar produtos, lojas ou ofertas na sua cidade">
+            <span class="search__sep" aria-hidden="true"></span>
+            <a class="search__place" href="index.html#cidade" aria-label="Cidade: Blumenau, SC. Trocar cidade">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span class="search__place-text"><span>Blumenau</span><span class="search__place-uf">SC</span></span>
+            </a>
+        </form>
+    </div>
+
+    <!-- Capa: foto do projeto, voltar para a Início, editar e compartilhar. -->
+    <section class="pj-cover has-img" aria-labelledby="pj-titulo">
+        <img class="media-img" src="img/projetos/computador.jpg" alt="">
+        <div class="pj-cover__btns">
+            <a class="round-btn" href="index.html" aria-label="Voltar para a Início"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+            <div>
+                <button class="round-btn" type="button" aria-label="Editar projeto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                <button class="round-btn" type="button" aria-label="Compartilhar projeto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+            </div>
+        </div>
+        <div class="pj-cover__info">
+            <h1 class="pj-cover__title" id="pj-titulo">Computador novo</h1>
+            <p class="pj-cover__meta">3 de 6 itens comprados · criado em 2 nov.</p>
+            <span class="pj-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="of"></i><i class="of"></i><i></i></span>
+        </div>
+    </section>
+
+    <!-- Resumo: contagem e quanto falta gastar, com a economia das ofertas. -->
+    <section class="box" aria-label="Resumo do projeto">
+        <ul class="pj-stats">
+            <li class="pj-stat"><span class="pj-stat__num">3</span><span class="pj-stat__label">Comprados</span></li>
+            <li class="pj-stat"><span class="pj-stat__num">3</span><span class="pj-stat__label">Faltam</span></li>
+            <li class="pj-stat pj-stat--oferta"><span class="pj-stat__num">2</span><span class="pj-stat__label">Em oferta</span></li>
+        </ul>
+        <dl class="sum">
+            <div class="sum__row"><dt>Já gasto</dt><dd>R$ 619,00</dd></div>
+            <div class="sum__row"><dt>Economia com as ofertas</dt><dd class="pj-economia">− R$ 42,47</dd></div>
+            <div class="sum__row sum__row--total"><dt>Falta gastar</dt><dd>R$ 272,23</dd></div>
+        </dl>
+    </section>
+
+    <div class="pj-actions">
+        <a class="btn btn--primary" href="carrinho.html">Colocar os 3 que faltam no carrinho</a>
+    </div>
+
+    <!-- Filtro (radios escondidos, ver projeto.css). Precisam vir antes da
+         lista e no mesmo pai para os seletores ~ funcionarem. -->
+    <input class="ui-toggle" type="radio" name="pj-filtro" id="pj-todos" checked>
+    <input class="ui-toggle" type="radio" name="pj-filtro" id="pj-faltam">
+    <input class="ui-toggle" type="radio" name="pj-filtro" id="pj-ofertas">
+    <input class="ui-toggle" type="radio" name="pj-filtro" id="pj-comprados">
+    <div class="pj-filter chips-row" role="group" aria-label="Filtrar itens do projeto">
+        <label class="chip" for="pj-todos">Todos <span class="chip__count">6</span></label>
+        <label class="chip" for="pj-faltam">Faltam <span class="chip__count">3</span></label>
+        <label class="chip" for="pj-ofertas">Em oferta <span class="chip__count">2</span></label>
+        <label class="chip" for="pj-comprados">Comprados <span class="chip__count">3</span></label>
+    </div>
+
+    <!-- O que falta: ofertas primeiro, com o prazo da campanha à direita.
+         O círculo marca o item como comprado (fora do app, por exemplo). -->
+    <section class="box pj-box pj-box--faltam" aria-labelledby="pj-faltam-titulo">
+        <header class="box__head">
+            <div style="flex:1;min-width:0">
+                <h2 class="box__title" id="pj-faltam-titulo">Falta comprar</h2>
+                <p class="box__sub">3 itens · 2 em oferta agora</p>
+            </div>
+            <a class="box__link" href="busca.html">Adicionar item</a>
+        </header>
+        <input class="ui-toggle" type="checkbox" id="pj-ok-cx">
+        <article class="line is-oferta">
+            <span class="line__photo has-img"><img class="media-img" src="img/produtos/caixa-som.jpg" alt="" loading="lazy"></span>
+            <div class="line__body">
+                <p class="line__name"><a href="produto.html">Caixa de som Bluetooth</a></p>
+                <p class="pj-store"><b>Ponto Digital</b> · 800 m</p>
+                <p class="line__price"><span class="price">R$ 159,92</span><span class="price-old">R$ 199,90</span><span class="badge badge--discount">-20%</span></p>
+                <div class="pj-line-acts">
+                    <a class="btn btn--outline btn--sm" href="carrinho.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 11.6a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg> Carrinho</a>
+                    <a class="btn btn--quiet btn--sm" href="produto.html">Ver produto</a>
+                </div>
+            </div>
+            <div class="line__side">
+                <label class="pj-check" for="pj-ok-cx" role="button" tabindex="0" aria-label="Marcar Caixa de som Bluetooth como comprado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></label>
+                <span class="badge badge--urgent line__deadline">2 dias</span>
+            </div>
+        </article>
+        <input class="ui-toggle" type="checkbox" id="pj-ok-org">
+        <article class="line is-oferta">
+            <span class="line__photo has-img"><img class="media-img" src="img/produtos/organizador-cabos.jpg" alt="" loading="lazy"></span>
+            <div class="line__body">
+                <p class="line__name"><a href="produto.html">Organizador de cabos</a></p>
+                <p class="pj-store"><b>Casa Firme</b> · 1,4 km</p>
+                <p class="line__price"><span class="price">R$ 22,41</span><span class="price-old">R$ 24,90</span><span class="badge badge--discount">-10%</span></p>
+                <div class="pj-line-acts">
+                    <a class="btn btn--outline btn--sm" href="carrinho.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 11.6a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg> Carrinho</a>
+                    <a class="btn btn--quiet btn--sm" href="produto.html">Ver produto</a>
+                </div>
+            </div>
+            <div class="line__side">
+                <label class="pj-check" for="pj-ok-org" role="button" tabindex="0" aria-label="Marcar Organizador de cabos como comprado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></label>
+                <span class="badge badge--urgent line__deadline">5 dias</span>
+            </div>
+        </article>
+        <input class="ui-toggle" type="checkbox" id="pj-ok-ms">
+        <article class="line">
+            <span class="line__photo has-img"><img class="media-img" src="img/produtos/mouse.jpg" alt="" loading="lazy"></span>
+            <div class="line__body">
+                <p class="line__name"><a href="produto.html">Mouse sem fio</a></p>
+                <p class="pj-store"><b>Ponto Digital</b> · 800 m</p>
+                <p class="line__price"><span class="price">R$ 89,90</span></p>
+                <div class="pj-line-acts">
+                    <a class="btn btn--outline btn--sm" href="carrinho.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 11.6a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg> Carrinho</a>
+                    <a class="btn btn--quiet btn--sm" href="produto.html">Ver produto</a>
+                </div>
+            </div>
+            <div class="line__side">
+                <label class="pj-check" for="pj-ok-ms" role="button" tabindex="0" aria-label="Marcar Mouse sem fio como comprado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></label>
+            </div>
+        </article>
+    </section>
+
+    <!-- Já comprados: cada item leva ao pedido de onde veio. -->
+    <section class="box pj-box pj-box--comprados" aria-labelledby="pj-comprados-titulo">
+        <header class="box__head">
+            <div style="flex:1;min-width:0">
+                <h2 class="box__title" id="pj-comprados-titulo">Já comprados</h2>
+                <p class="box__sub">3 itens · R$ 619,00</p>
+            </div>
+        </header>
+        <article class="line">
+            <span class="line__photo has-img"><img class="media-img" src="img/produtos/teclado.jpg" alt="" loading="lazy"></span>
+            <div class="line__body">
+                <p class="line__name"><a href="produto.html">Teclado mecânico ABNT2</a></p>
+                <p class="pj-store"><b>Ponto Digital</b></p>
+                <p class="line__price"><span class="price">R$ 249,90</span></p>
+                <p class="pj-bought"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><a href="pedidos.html">Pedido nº 4790 · 12 nov.</a></p>
+            </div>
+            <div class="line__side">
+                <span class="status status--ok">Entregue</span>
+            </div>
+        </article>
+        <article class="line">
+            <span class="line__photo has-img"><img class="media-img" src="img/produtos/mouse-pad.jpg" alt="" loading="lazy"></span>
+            <div class="line__body">
+                <p class="line__name"><a href="produto.html">Mouse pad grande</a></p>
+                <p class="pj-store"><b>Ponto Digital</b></p>
+                <p class="line__price"><span class="price">R$ 49,90</span></p>
+                <p class="pj-bought"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><a href="pedidos.html">Pedido nº 4790 · 12 nov.</a></p>
+            </div>
+            <div class="line__side">
+                <span class="status status--ok">Entregue</span>
+            </div>
+        </article>
+        <article class="line">
+            <span class="line__photo has-img"><img class="media-img" src="img/produtos/fone.jpg" alt="" loading="lazy"></span>
+            <div class="line__body">
+                <p class="line__name"><a href="produto.html">Fone Bluetooth com cancelamento de ruído</a></p>
+                <p class="pj-store"><b>Ponto Digital</b></p>
+                <p class="line__price"><span class="price">R$ 319,20</span></p>
+                <p class="pj-bought"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><a href="pedido.html">Pedido nº 4821 · hoje</a></p>
+            </div>
+            <div class="line__side">
+                <span class="status status--warn">Em preparação</span>
+            </div>
+        </article>
+    </section>
+
+    <!-- Sugestões das lojas da cidade para completar este projeto. -->
+    <section class="sec sugestoes pj-sug" aria-labelledby="pj-sug-titulo">
+        <div class="sec-head">
+            <div>
+                <h2 class="sec-head__title" id="pj-sug-titulo">Combina com este projeto</h2>
+                <p class="sec-head__sub">Das lojas perto de você</p>
+            </div>
+            <a class="sec-head__link" href="busca.html">Ver todos</a>
+        </div>
+        <div class="hrail">
+            <article class="pcard">
+                <div class="pcard__media has-img"><img class="media-img" src="img/produtos/suporte-celular.jpg" alt="" loading="lazy">
+                    <a class="round-btn round-btn--sm pcard__add" href="carrinho.html" aria-label="Adicionar Suporte de celular para mesa ao projeto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+                </div>
+                <p class="pcard__price"><span class="price price--sm">R$ 39,90</span></p>
+                <h3 class="pcard__name"><a href="produto.html"><span class="pcard__title">Suporte de celular para mesa</span></a></h3>
+                <p class="pcard__store"><span class="pcard__store-name">Ponto Digital</span><span class="pcard__dist">800 m</span></p>
+                <p class="pcard__rating"><span class="rating"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg> 4,3</span></p>
+            </article>
+            <article class="pcard">
+                <div class="pcard__media has-img"><img class="media-img" src="img/produtos/cabo-hdmi.jpg" alt="" loading="lazy">
+                    <a class="round-btn round-btn--sm pcard__add" href="carrinho.html" aria-label="Adicionar Cabo HDMI 2 m ao projeto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+                </div>
+                <p class="pcard__price"><span class="price price--sm">R$ 29,90</span></p>
+                <h3 class="pcard__name"><a href="produto.html"><span class="pcard__title">Cabo HDMI 2 m</span></a></h3>
+                <p class="pcard__store"><span class="pcard__store-name">Ponto Digital</span><span class="pcard__dist">800 m</span></p>
+                <p class="pcard__rating"><span class="rating"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg> 4,5</span></p>
+            </article>
+            <article class="pcard">
+                <div class="pcard__media has-img"><img class="media-img" src="img/produtos/carregador.jpg" alt="" loading="lazy">
+                    <a class="round-btn round-btn--sm pcard__add" href="carrinho.html" aria-label="Adicionar Carregador USB-C 20 W ao projeto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+                </div>
+                <p class="pcard__price"><span class="price price--sm">R$ 39,92</span><span class="price-old">R$ 49,90</span><span class="badge badge--discount pcard__off">-20%</span></p>
+                <h3 class="pcard__name"><a href="produto.html"><span class="pcard__title">Carregador USB-C 20 W</span></a></h3>
+                <p class="pcard__store"><span class="pcard__store-name">Ponto Digital</span><span class="pcard__dist">800 m</span></p>
+                <p class="pcard__rating"><span class="rating"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg> 4,7</span></p>
+            </article>
+            <article class="pcard">
+                <div class="pcard__media has-img"><img class="media-img" src="img/produtos/limpa-telas.jpg" alt="" loading="lazy">
+                    <a class="round-btn round-btn--sm pcard__add" href="carrinho.html" aria-label="Adicionar Kit limpa telas ao projeto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+                </div>
+                <p class="pcard__price"><span class="price price--sm">R$ 19,90</span></p>
+                <h3 class="pcard__name"><a href="produto.html"><span class="pcard__title">Kit limpa telas</span></a></h3>
+                <p class="pcard__store"><span class="pcard__store-name">Casa Firme</span><span class="pcard__dist">1,4 km</span></p>
+                <p class="pcard__rating"><span class="rating"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg> 4,2</span></p>
+            </article>
+        </div>
+    </section>
+
+    <nav class="tabbar" aria-label="Navegação principal">
+        <a class="tab is-active" href="index.html">
+            <span class="tab__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg></span>
+            Início
+        </a>
+        <a class="tab" href="busca.html">
+            <span class="tab__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></span>
+            Explorar
+        </a>
+        <a class="tab" href="carrinho.html" aria-label="Carrinho, 4 itens">
+            <span class="tab__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 11.6a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg><span class="tab__count">4</span></span>
+            Carrinho
+        </a>
+        <a class="tab" href="pedidos.html">
+            <span class="tab__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6M9 12h6"/></svg></span>
+            Pedidos
+        </a>
+        <a class="tab" href="index.html#conta" aria-label="Conta, 2 notificações não lidas">
+            <span class="tab__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="tab__dot"></span></span>
+            Conta
+        </a>
+    </nav>
+
+</main>
+<script src="bars.js"></script>
+</body>
+</html>

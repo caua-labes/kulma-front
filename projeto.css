@@ -1,0 +1,237 @@
+@charset "UTF-8";
+/* =====================================================================
+   Kulma — Detalhe de projeto (projeto.html)
+   Um projeto é uma lista de compras do cliente agrupada por objetivo
+   ("Computador novo", "Reforma da cozinha"). Esta tela inspeciona o
+   projeto: capa, progresso, o que falta (com as ofertas marcadas), o
+   que já foi comprado e sugestões para completar.
+   Carrega depois de styles.css e fluxo.css (caixas, linhas, resumo).
+   ===================================================================== */
+
+/* ---------- Capa ---------- */
+/* Foto do projeto em 16:9 com o voltar e as ações por cima, e o nome
+   e a contagem sobre um degradê navy na base — o mesmo tratamento do
+   cartão de projeto da Início, em tamanho grande. */
+
+.pj-cover {
+    position: relative;
+    margin: 12px var(--gutter) 0;
+    aspect-ratio: 16 / 10;
+    border-radius: 22px;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--navy);
+}
+
+.pj-cover::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 62%;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(19, 42, 69, 0), rgba(19, 42, 69, .78));
+    pointer-events: none;
+}
+
+.pj-cover__btns {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+}
+
+.pj-cover__btns > div { display: flex; gap: 8px; }
+
+.pj-cover__info {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    z-index: 2;
+    color: #fff;
+}
+
+.pj-cover__title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+}
+
+.pj-cover__meta {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .85);
+}
+
+/* Barra de stories: um tracinho por item. Branco = comprado,
+   vermelho = falta e está em oferta, apagado = falta. */
+.pj-bar {
+    display: flex;
+    gap: 4px;
+    height: 4px;
+    margin-top: 10px;
+}
+
+.pj-bar i {
+    flex: 1 1 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .35);
+}
+
+.pj-bar i.on { background: #fff; }
+.pj-bar i.of { background: var(--red); }
+
+
+/* ---------- Números do projeto ---------- */
+
+.pj-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.pj-stat {
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+    text-align: center;
+}
+
+.pj-stat__num {
+    display: block;
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--navy);
+}
+
+.pj-stat--oferta .pj-stat__num { color: var(--red); }
+
+.pj-stat__label { font-size: 12px; color: var(--muted); }
+
+.pj-economia { color: var(--red); font-weight: 600; }
+
+
+/* ---------- Filtro da lista (sem JS) ---------- */
+/* Quatro radios escondidos antes da lista comandam o que aparece:
+   tudo, só o que falta, só as ofertas ou só o que já foi comprado. */
+
+.pj-filter {
+    margin: 18px 0 0;
+    padding: 0 var(--gutter);
+}
+
+#pj-faltam:checked    ~ .pj-filter label[for="pj-faltam"],
+#pj-todos:checked     ~ .pj-filter label[for="pj-todos"],
+#pj-ofertas:checked   ~ .pj-filter label[for="pj-ofertas"],
+#pj-comprados:checked ~ .pj-filter label[for="pj-comprados"] {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
+}
+
+#pj-todos:focus-visible     ~ .pj-filter label[for="pj-todos"],
+#pj-faltam:focus-visible    ~ .pj-filter label[for="pj-faltam"],
+#pj-ofertas:focus-visible   ~ .pj-filter label[for="pj-ofertas"],
+#pj-comprados:focus-visible ~ .pj-filter label[for="pj-comprados"] {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+}
+
+#pj-faltam:checked    ~ .pj-box--comprados,
+#pj-ofertas:checked   ~ .pj-box--comprados,
+#pj-comprados:checked ~ .pj-box--faltam,
+#pj-ofertas:checked   ~ .pj-box--faltam .line:not(.is-oferta) { display: none; }
+
+/* As ofertas vêm primeiro na lista do que falta, então filtrar não
+   deixa linha solta no topo da caixa. */
+
+
+/* ---------- Linhas do projeto ---------- */
+
+.pj-box .line__side { justify-content: flex-start; }
+
+/* O checkbox de "comprado" fica entre o cabeçalho e a linha. */
+.box__head + .ui-toggle + .line { border-top: none; padding-top: 2px; }
+
+.pj-store {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.pj-store b { font-weight: 600; color: var(--navy-700); }
+
+.pj-line-acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Marcar como comprado: caixinha redonda no canto da linha. Marcada,
+   o item fica riscado e apagado (só visual no protótipo). */
+.pj-check {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid var(--navy-300);
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+}
+
+.pj-check svg { opacity: 0; }
+
+.ui-toggle:checked + .line .pj-check { border-color: var(--navy); background: var(--navy); }
+.ui-toggle:checked + .line .pj-check svg { opacity: 1; }
+.ui-toggle:checked + .line .line__name { text-decoration: line-through; color: var(--muted); }
+.ui-toggle:checked + .line .line__photo { opacity: .5; }
+.ui-toggle:focus-visible + .line .pj-check { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+.pj-bought {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.pj-bought a {
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--navy-300);
+    text-underline-offset: 3px;
+}
+
+.pj-box--comprados .line__price .price { color: var(--navy-700); font-size: 14px; }
+
+
+/* ---------- Ações do fim ---------- */
+
+.pj-actions {
+    display: grid;
+    gap: 10px;
+    margin: 16px var(--gutter) 0;
+}
+
+.pj-actions .btn { width: 100%; }
+
+.pj-sug { padding-bottom: 8px; }

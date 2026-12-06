@@ -33,9 +33,10 @@ se necessário.
 | `reservar.html` · `reservas.html` · `reserva.html` | Reservar para retirada, Atividade › Reservas e o detalhe com o código do balcão |
 | `avaliacao.html` | Avaliar loja, produto e motorista depois da entrega |
 | `perfil.html` | Dados da conta, atalhos e sair |
+| `projeto.html` | Detalhe de um projeto (lista de compras do cliente): capa com progresso, números, o que falta comprar (ofertas primeiro), o que já foi comprado com o pedido de origem, filtro Todos / Faltam / Ofertas / Comprados e sugestões. Aberta pelo cartão "Computador novo" da Início |
 | `fluxo.css` | O que só as telas do fluxo acima usam (cabeçalho de página, caixas, linhas de item, resumo, formulário, status, estrelas, entrada) |
 | `styles.css` | Base compartilhada pelas páginas: tokens, reset, `.app` e os componentes de uso geral, incluindo as barras superior e inferior |
-| `home.css` · `sede.css` · `produto.css` · `propaganda.css` | O que só aquela página usa; cada página carrega `styles.css` e, logo depois, o seu |
+| `home.css` · `sede.css` · `produto.css` · `propaganda.css` · `projeto.css` | O que só aquela página usa; cada página carrega `styles.css` e, logo depois, o seu |
 
 ## O que se vende: de tudo
 
